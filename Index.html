@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préparation Examen CM2 → 6ème - Institut Saint-Joseph</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f0fe 0%, #d4c8f0 100%);
+            color: #1a2a3a;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 28px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            color: #1a3a6b;
+            font-size: 28px;
+            border-bottom: 4px solid #f0c040;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 16px;
+            font-weight: normal;
+            color: #4a6a8a;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #dde4ec;
+            padding-bottom: 4px;
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a6a8a;
+            cursor: pointer;
+            border-radius: 12px 12px 0 0;
+            transition: 0.3s;
+        }
+        .tab-btn:hover { background: #e8edf4; transform: translateY(-2px); }
+        .tab-btn.active {
+            background: #1a3a6b;
+            color: white;
+            box-shadow: 0 4px 12px rgba(26,58,107,0.3);
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+        /* ===== LEVEL SELECTOR ===== */
+        .level-selector {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding: 16px;
+            background: #f0f4ff;
+            border-radius: 16px;
+            align-items: center;
+        }
+        .level-selector label {
+            font-weight: 600;
+            color: #1a3a6b;
+            margin-right: 8px;
+        }
+        .level-btn {
+            padding: 10px 20px;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .level-btn:hover { transform: scale(1.05); }
+        .level-btn.active-easy { border-color: #2a9d8f; background: #e8f8f5; color: #1a6b5f; }
+        .level-btn.active-medium { border-color: #f0a030; background: #fef8e8; color: #8a6a1a; }
+        .level-btn.active-hard { border-color: #e76f51; background: #fdf0ec; color: #a04a3a; }
+        .level-btn.active-extreme { border-color: #9b59b6; background: #f4ecf7; color: #6c3483; animation: pulseExtreme 1.5s infinite; }
+        @keyframes pulseExtreme {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(155,89,182,0.4); }
+            50% { box-shadow: 0 0 20px 8px rgba(155,89,182,0.2); }
+        }
+        .level-btn .badge {
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 6px;
+        }
+        .badge-easy { background: #2a9d8f; color: white; }
+        .badge-medium { background: #f0a030; color: white; }
+        .badge-hard { background: #e76f51; color: white; }
+        .badge-extreme { background: #9b59b6; color: white; }
+
+        /* ===== TIMER & PROGRESS ===== */
+        .timer-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #f0f4ff, #e8edf4);
+            border-radius: 14px;
+            border: 1px solid #dde4ec;
+        }
+        .timer-bar .timer {
+            font-size: 28px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #1a3a6b;
+            min-width: 80px;
+        }
+        .timer-bar .progress {
+            flex: 1;
+            height: 12px;
+            background: #dde4ec;
+            border-radius: 8px;
+            overflow: hidden;
+            min-width: 100px;
+        }
+        .timer-bar .progress .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2a9d8f, #4a9fc0);
+            transition: width 0.4s ease;
+            width: 0%;
+            border-radius: 8px;
+        }
+        .timer-bar .progress-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #4a6a8a;
+            min-width: 70px;
+        }
+        .timer-bar .btn-start {
+            padding: 10px 28px;
+            background: #2a9d8f;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(42,157,143,0.3);
+        }
+        .timer-bar .btn-start:hover { transform: scale(1.05); background: #1e7a6e; }
+        .timer-bar .btn-start:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        /* ===== QUESTIONS ===== */
+        .question-block {
+            background: #f8faff;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            border-radius: 14px;
+            border-left: 6px solid #1a3a6b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+        .question-block:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+        .question-block .q-title {
+            font-weight: 700;
+            color: #1a3a6b;
+            margin-bottom: 6px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .question-block .q-text {
+            font-size: 17px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .question-block .q-options label {
+            display: block;
+            padding: 8px 14px;
+            margin: 4px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 16px;
+            border: 2px solid transparent;
+            background: white;
+        }
+        .question-block .q-options label:hover {
+            background: #e8edf4;
+            border-color: #c0cfe0;
+            transform: translateX(4px);
+        }
+        .question-block .q-options input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.15);
+            accent-color: #1a3a6b;
+        }
+        .question-block.correct { border-left-color: #2a9d8f; background: #f0faf8; }
+        .question-block.wrong { border-left-color: #e76f51; background: #fdf4f0; }
+        .question-block.unanswered { border-left-color: #f0a030; background: #fef8e8; }
+        .question-block .explanation {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #eef2f7;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #1a3a6b;
+        }
+        .question-block .explanation.show { display: block; animation: fadeIn 0.3s ease; }
+        .question-block .explanation.wrong-expl { border-left-color: #e76f51; background: #fdf4f0; }
+        .question-block .explanation.correct-expl { border-left-color: #2a9d8f; background: #f0faf8; }
+        .question-block .explanation.unanswered-expl { border-left-color: #f0a030; background: #fef8e8; }
+
+        /* ===== SCORE PANEL ===== */
+        .score-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #e8edf4, #f0f4ff);
+            padding: 16px 24px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border: 1px solid #dde4ec;
+        }
+        .score-panel .score-item {
+            font-size: 17px;
+            font-weight: 600;
+        }
+        .score-panel .score-item span {
+            font-weight: 800;
+            font-size: 24px;
+        }
+        .score-panel .score-item .gold { color: #f0a030; }
+        .score-panel .score-item .green { color: #2a9d8f; }
+        .score-panel .score-item .purple { color: #9b59b6; }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+            margin: 4px 6px 4px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background: #1a3a6b; color: white; }
+        .btn-primary:hover { background: #0f2a4f; }
+        .btn-success { background: #2a9d8f; color: white; }
+        .btn-success:hover { background: #1e7a6e; }
+        .btn-warning { background: #f0a030; color: #1a2a3a; }
+        .btn-warning:hover { background: #d48c20; }
+        .btn-danger { background: #e76f51; color: white; }
+        .btn-danger:hover { background: #c45a3e; }
+        .btn-purple { background: #9b59b6; color: white; }
+        .btn-purple:hover { background: #7d3c98; }
+        .btn-outline { background: transparent; color: #1a3a6b; border: 2px solid #1a3a6b; }
+        .btn-outline:hover { background: #e8edf4; }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+            padding: 20px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: white;
+            border-radius: 28px;
+            padding: 40px 50px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            animation: modalPop 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes modalPop {
+            0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal .emoji-big { font-size: 64px; margin-bottom: 8px; }
+        .modal .modal-title { font-size: 32px; font-weight: 800; color: #1a3a6b; margin-bottom: 8px; }
+        .modal .modal-subtitle { font-size: 18px; color: #4a6a8a; margin-bottom: 16px; }
+        .modal .modal-scores {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            background: #f0f4ff;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        .modal .modal-scores .ms-item {
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .modal .modal-scores .ms-item .num {
+            font-size: 28px;
+            display: block;
+        }
+        .modal .modal-scores .ms-item .num.gold { color: #f0a030; }
+        .modal .modal-scores .ms-item .num.green { color: #2a9d8f; }
+        .modal .modal-scores .ms-item .num.purple { color: #9b59b6; }
+        .modal .modal-message {
+            font-size: 20px;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 12px 0;
+            background: #f8faff;
+        }
+        .modal .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .modal .confetti {
+            position: absolute;
+            font-size: 30px;
+            animation: confettiFall 2s linear infinite;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== REVISION ===== */
+        .revision-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .revision-card {
+            background: #f8faff;
+            padding: 18px 22px;
+            border-radius: 16px;
+            border: 1px solid #dde4ec;
+            transition: 0.3s;
+        }
+        .revision-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); transform: translateY(-2px); }
+        .revision-card h3 {
+            color: #1a3a6b;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #f0c040;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .revision-card ul {
+            list-style: none;
+            padding-left: 6px;
+        }
+        .revision-card li {
+            padding: 5px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .revision-card li strong { color: #1a3a6b; }
+        .revision-card.extreme-card {
+            border-color: #9b59b6;
+            background: #f8f0fc;
+        }
+        .revision-card.extreme-card h3 { border-bottom-color: #9b59b6; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .container { padding: 16px; }
+            h1 { font-size: 22px; }
+            .revision-section { grid-template-columns: 1fr; }
+            .score-panel { flex-direction: column; gap: 8px; align-items: stretch; text-align: center; }
+            .question-block { padding: 14px; }
+            .btn { padding: 10px 16px; font-size: 14px; }
+            .tab-btn { padding: 8px 14px; font-size: 13px; }
+            .modal { padding: 28px 20px; }
+            .modal .modal-scores { grid-template-columns: 1fr; }
+            .level-selector { flex-direction: column; align-items: stretch; }
+            .level-btn { text-align: center; }
+            .timer-bar { flex-direction: column; align-items: stretch; text-align: center; }
+        }
+        @media print {
+            .btn, .tab-btn, .timer-bar, .level-selector { display: none !important; }
+            .container { box-shadow: none; padding: 10px; background: white; }
+            .question-block { break-inside: avoid; border: 1px solid #ccc; }
+        }
+
+        /* ===== UTILITY ===== */
+        .mt-12 { margin-top: 12px; }
+        .mb-12 { margin-bottom: 12px; }
+        .flex-center { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+        .text-center { text-align: center; }
+        .hidden { display: none !important; }
+        .w100 { width: 100%; }
+        .gap-8 { gap: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <!-- HEADER -->
+    <h1>
+        📚 Examen Blanc CM2 → 6ème
+        <small>Institut Saint-Joseph du Moncel</small>
+    </h1>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="exam">📝 Examen</button>
+        <button class="tab-btn" data-tab="revision">📖 Réviser</button>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TAB 1 : EXAMEN -->
+    <!-- ============================================ -->
+    <div class="tab-content active" id="tab-exam">
+
+        <!-- LEVEL SELECTOR -->
+        <div class="level-selector">
+            <label>🎯 Choisis ton niveau :</label>
+            <button class="level-btn active-easy" data-level="facile" onclick="changerNiveau('facile')">
+                😊 Facile <span class="badge badge-easy">40 Q</span>
+            </button>
+            <button class="level-btn" data-level="moyen" onclick="changerNiveau('moyen')">
+                🤔 Moyen <span class="badge badge-medium">40 Q</span>
+            </button>
+            <button class="level-btn" data-level="difficile" onclick="changerNiveau('difficile')">
+                💪 Difficile <span class="badge badge-hard">40 Q</span>
+            </button>
+            <button class="level-btn" data-level="extreme" onclick="changerNiveau('extreme')">
+                🔥 Extrême <span class="badge badge-extreme">⚠️ 20 Q</span>
+            </button>
+        </div>
+
+        <!-- TIMER & PROGRESS -->
+        <div class="timer-bar">
+            <div class="timer" id="timerDisplay">⏱️ 45:00</div>
+            <div class="progress"><div class="fill" id="progressFill"></div></div>
+            <div class="progress-text" id="progressText">0 / 40</div>
+            <button class="btn-start" id="btnStartTimer" onclick="demarrerExamen()">▶ Démarrer l'examen</button>
+        </div>
+
+        <!-- SCORE PANEL -->
+        <div class="score-panel" id="scorePanel">
+            <div class="score-item">🇫🇷 Français : <span id="scoreFrench" class="gold">0</span>/<span id="totalFrench">20</span></div>
+            <div class="score-item">🔢 Maths : <span id="scoreMath" class="gold">0</span>/<span id="totalMath">20</span></div>
+            <div class="score-item">📊 Total : <span id="scoreTotal" class="gold">0</span>/<span id="totalGeneral">40</span></div>
+            <div>
+                <button class="btn btn-success" onclick="corrigerExamen()" id="btnCorriger">✔️ Corriger</button>
+                <button class="btn btn-warning" onclick="genererExamen()" id="btnNouvelExamen">🔄 Nouvel examen</button>
+                <button class="btn btn-outline" onclick="imprimerExamen()">🖨️ Imprimer</button>
+            </div>
+        </div>
+
+        <!-- QUESTIONS CONTAINER -->
+        <div id="questionsContainer"></div>
+
+        <!-- BOTTOM BUTTONS -->
+        <div class="flex-center mt-12">
+            <button class="btn btn-success" onclick="corrigerExamen()" id="btnCorrigerBottom">✔️ Corriger l'examen</button>
+            <button class="btn btn-warning" onclick="genererExamen()" id="btnNouvelExamenBottom">🔄 Nouvel examen</button>
+        </div>
+        <p style="font-size:13px;color:#6a8aaa;margin-top:12px;text-align:center;">
+            💡 Les questions changent à chaque nouvel examen. Entraînez-vous autant que vous voulez !
+        </p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TAB 2 : RÉVISION -->
+    <!-- ============================================ -->
+    <div class="tab-content" id="tab-revision">
+        <h2 style="color:#1a3a6b;margin-bottom:16px;">📖 Révisions par niveau – CM2 vers 6ème</h2>
+
+        <div class="revision-section">
+            <!-- Facile -->
+            <div class="revision-card">
+                <h3>😊 Niveau Facile</h3>
+                <ul>
+                    <li><strong>Présent :</strong> je mange, tu manges, il/elle mange, nous mangeons, vous mangez, ils/elles mangent</li>
+                    <li><strong>Accords :</strong> sujet + verbe (ex: "Les enfants jouent")</li>
+                    <li><strong>Nature :</strong> nom, verbe, adjectif, déterminant</li>
+                    <li><strong>Synonymes :</strong> rapide → vite, petit → minuscule</li>
+                    <li><strong>Additions :</strong> poser les chiffres alignés par la droite</li>
+                    <li><strong>Multiplications :</strong> tables de 1 à 9</li>
+                    <li><strong>Périmètre :</strong> carré = 4×côté, rectangle = 2×(L+l)</li>
+                    <li><strong>Conversions :</strong> 1 km = 1000 m, 1 kg = 1000 g</li>
+                </ul>
+            </div>
+            <!-- Moyen -->
+            <div class="revision-card">
+                <h3>🤔 Niveau Moyen</h3>
+                <ul>
+                    <li><strong>Futur :</strong> je mangerai, tu mangeras, il/elle mangera, nous mangerons, vous mangerez, ils/elles mangeront</li>
+                    <li><strong>Imparfait :</strong> je mangeais, tu mangeais, il/elle mangeait, nous mangions, vous mangiez, ils/elles mangeaient</li>
+                    <li><strong>COD / COI :</strong> "Je regarde <u>le film</u>" (COD) / "Je parle <u>à Marie</u>" (COI)</li>
+                    <li><strong>Homophones :</strong> "a" (avoir) vs "à" (préposition), "et" vs "est"</li>
+                    <li><strong>Décimaux :</strong> 3,5 + 2,8 = 6,3 (additionner les dixièmes)</li>
+                    <li><strong>Fractions :</strong> ½ + ¼ = ¾ (mettre au même dénominateur)</li>
+                    <li><strong>Aire :</strong> rectangle = L×l, carré = côté×côté</li>
+                    <li><strong>Conversions :</strong> 1 L = 100 cL, 1 m = 100 cm</li>
+                </ul>
+            </div>
+            <!-- Difficile -->
+            <div class="revision-card">
+                <h3>💪 Niveau Difficile</h3>
+                <ul>
+                    <li><strong>Passé composé :</strong> avec être → accord (elle est partie), avec avoir → accord avec COD avant</li>
+                    <li><strong>Tous les temps :</strong> présent, futur, imparfait, passé composé mélangés</li>
+                    <li><strong>Analyse :</strong> identifier sujet, verbe, COD, COI, compléments circonstanciels</li>
+                    <li><strong>Homophones complexes :</strong> "on" vs "ont", "son" vs "sont"</li>
+                    <li><strong>Multiplications :</strong> nombres à 2 chiffres, avec décimaux</li>
+                    <li><strong>Divisions :</strong> avec reste, problèmes de partage</li>
+                    <li><strong>Problèmes :</strong> "Un train roule à 120 km/h... distance parcourue ?"</li>
+                    <li><strong>Géométrie :</strong> périmètre et aire de figures complexes</li>
+                </ul>
+            </div>
+            <!-- Extrême (bonus) -->
+            <div class="revision-card extreme-card">
+                <h3>🔥 Niveau Extrême ⚠️</h3>
+                <ul>
+                    <li><strong>⚠️ Exceptionnel :</strong> 10 questions Français + 10 Maths</li>
+                    <li><strong>Conditionnel :</strong> je mangerais, tu mangerais, il/elle mangerait</li>
+                    <li><strong>Subjonctif :</strong> que je mange, que tu manges...</li>
+                    <li><strong>Accords avancés :</strong> participes passés avec COD avant</li>
+                    <li><strong>Fractions complexes :</strong> ⅔ + ¾, multiplication de fractions</li>
+                    <li><strong>Problèmes multi-étapes :</strong> 3 opérations ou plus</li>
+                    <li><strong>Conversions avancées :</strong> m², cm², km²</li>
+                    <li><strong>💡 14/20 en Extrême = 16/40 en Normal</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ===== MODAL (POP-UP) ===== -->
+<!-- ============================================ -->
+<div class="modal-overlay" id="modalResultat">
+    <div class="modal" id="modalContent">
+        <div id="modalConfettiContainer"></div>
+        <div class="emoji-big" id="modalEmoji">🎉</div>
+        <div class="modal-title" id="modalTitle">Bravo !</div>
+        <div class="modal-subtitle" id="modalSubtitle">Excellent travail !</div>
+        <div class="modal-scores">
+            <div class="ms-item">🇫🇷 Français<br><span class="num gold" id="modalScoreFrench">0</span></div>
+            <div class="ms-item">🔢 Maths<br><span class="num green" id="modalScoreMath">0</span></div>
+            <div class="ms-item">📊 Total<br><span class="num purple" id="modalScoreTotal">0</span></div>
+        </div>
+        <div class="modal-message" id="modalMessage">👏 Très bien ! Continue comme ça !</div>
+        <div class="modal-buttons">
+            <button class="btn btn-primary" onclick="fermerModalCorrections()">📝 Voir les corrections</button>
+            <button class="btn btn-warning" onclick="fermerModalNouvelExamen()">🔄 Nouvel examen</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ===== JAVASCRIPT ===== -->
+<!-- ============================================ -->
+<script>
+    // ============================================================
+    // 1. QUESTION BANKS - ALL LEVELS WITH UNIQUE ANSWERS
+    // ============================================================
+
+    // ---------- FRANÇAIS : FACILE (20 questions) ----------
+    const francaisFacile = [
+        { q: 'Conjugue le verbe "manger" au présent avec "je" :', opts: ['je mange', 'je mangé', 'je mangeais', 'je mangerai'], rep: 0, exp: 'Présent : je mange, tu manges, il/elle mange...' },
+        { q: 'Conjugue le verbe "finir" au présent avec "nous" :', opts: ['nous finissons', 'nous finirons', 'nous finissions', 'nous finîmes'], rep: 0, exp: 'Présent : nous finissons.' },
+        { q: 'Quelle est la nature du mot "grand" dans "un grand arbre" ?', opts: ['Adjectif', 'Nom', 'Verbe', 'Adverbe'], rep: 0, exp: '"grand" est un adjectif qualificatif.' },
+        { q: 'Dans "Les enfants jouent dans le jardin.", quel est le sujet ?', opts: ['Les enfants', 'jouent', 'dans le jardin', 'jardin'], rep: 0, exp: 'Le sujet est "Les enfants".' },
+        { q: 'Choisis la phrase correcte :', opts: ['Les oiseaux chantent', 'Les oiseaux chante', 'Les oiseau chantent', 'Les oiseaux chantes'], rep: 0, exp: 'Sujet pluriel → verbe "chantent" au pluriel.' },
+        { q: 'Quel est le synonyme de "rapide" ?', opts: ['Vite', 'Lent', 'Grand', 'Petit'], rep: 0, exp: '"rapide" signifie "vite".' },
+        { q: 'Conjugue le verbe "aller" au présent avec "ils" :', opts: ['ils vont', 'ils allent', 'ils vas', 'ils iront'], rep: 0, exp: 'Présent : ils vont.' },
+        { q: 'Quelle est la nature du mot "soudainement" ?', opts: ['Adverbe', 'Adjectif', 'Nom', 'Verbe'], rep: 0, exp: '"soudainement" est un adverbe.' },
+        { q: 'Choisis la phrase correcte :', opts: ['Il a une belle maison', 'Il à une belle maison', 'Il a une maison belle', 'Il à une maison belle'], rep: 0, exp: '"a" est le verbe avoir.' },
+        { q: 'Quel est l\'antonyme de "chaud" ?', opts: ['Froid', 'Tiède', 'Brûlant', 'Glacé'], rep: 0, exp: 'L\'antonyme de "chaud" est "froid".' },
+        { q: 'Conjugue le verbe "être" au présent avec "je" :', opts: ['je suis', 'je serai', 'j\'étais', 'je sois'], rep: 0, exp: 'Présent : je suis.' },
+        { q: 'Dans "Marie mange une pomme.", quel est le verbe ?', opts: ['mange', 'Marie', 'une pomme', 'pomme'], rep: 0, exp: 'Le verbe est "mange".' },
+        { q: 'Quelle ponctuation utilise-t-on pour une question ?', opts: ['?', '.', '!', ';'], rep: 0, exp: 'Le point d\'interrogation "?" est utilisé.' },
+        { q: 'Choisis la phrase correcte :', opts: ['La fille est contente', 'La fille est content', 'La fille es contente', 'La fille est contentes'], rep: 0, exp: 'Accord féminin : "contente".' },
+        { q: 'Quel est le synonyme de "petit" ?', opts: ['Minuscule', 'Grand', 'Énorme', 'Géant'], rep: 0, exp: '"petit" signifie "minuscule".' },
+        { q: 'Conjugue le verbe "avoir" au présent avec "nous" :', opts: ['nous avons', 'nous avions', 'nous aurons', 'nous eûmes'], rep: 0, exp: 'Présent : nous avons.' },
+        { q: 'Dans "Le chat dort sur le canapé.", quel est le sujet ?', opts: ['Le chat', 'dort', 'sur le canapé', 'canapé'], rep: 0, exp: 'Le sujet est "Le chat".' },
+        { q: 'Quelle ponctuation exprime une forte émotion ?', opts: ['!', '.', '?', '...'], rep: 0, exp: 'Le point d\'exclamation "!" exprime une émotion.' },
+        { q: 'Choisis la phrase correcte :', opts: ['Nous allons au parc', 'Nous allons à le parc', 'Nous allons à parc', 'Nous allons au parcs'], rep: 0, exp: '"au" est la contraction de "à le".' },
+        { q: 'Quel est l\'antonyme de "grand" ?', opts: ['Petit', 'Énorme', 'Géant', 'Immense'], rep: 0, exp: 'L\'antonyme de "grand" est "petit".' }
+    ];
+
+    // ---------- FRANÇAIS : MOYEN (20 questions) ----------
+    const francaisMoyen = [
+        { q: 'Conjugue le verbe "chanter" au futur avec "je" :', opts: ['je chanterai', 'je chante', 'je chantais', 'je chanterais'], rep: 0, exp: 'Futur : je chanterai.' },
+        { q: 'Conjugue le verbe "finir" à l\'imparfait avec "vous" :', opts: ['vous finissiez', 'vous finissez', 'vous finiriez', 'vous finîtes'], rep: 0, exp: 'Imparfait : vous finissiez.' },
+        { q: 'Dans "Je donne un livre à Marie.", quel est le COI ?', opts: ['à Marie', 'un livre', 'Je', 'donne'], rep: 0, exp: 'Le COI est "à Marie" (à qui ?).' },
+        { q: 'Choisis la phrase correcte :', opts: ['Il est allé à l\'école', 'Il es allé à l\'école', 'Il est allé a l\'école', 'Il est aller à l\'école'], rep: 0, exp: '"est" (être) et "à" (préposition) sont corrects.' },
+        { q: 'Quel est le synonyme de "courageux" ?', opts: ['Brave', 'Peureux', 'Timide', 'Lâche'], rep: 0, exp: '"courageux" signifie "brave".' },
+        { q: 'Conjugue le verbe "faire" au présent avec "ils" :', opts: ['ils font', 'ils faisent', 'ils feront', 'ils faisaient'], rep: 0, exp: 'Présent : ils font.' },
+        { q: 'Dans "Le chien noir aboie bruyamment.", identifie le complément circonstanciel.', opts: ['bruyamment', 'Le chien noir', 'aboie', 'noir'], rep: 0, exp: '"bruyamment" est un complément circonstanciel de manière.' },
+        { q: 'Choisis la phrase correcte :', opts: ['Nous avons mangé des pommes', 'Nous avons mangés des pommes', 'Nous sommes mangé des pommes', 'Nous avons mangé des pomme'], rep: 0, exp: 'Avec avoir, accord avec COD avant. Ici COD après, pas d\'accord.' },
+        { q: 'Quel est l\'antonyme de "facile" ?', opts: ['Difficile', 'Simple', 'Clair', 'Évident'], rep: 0, exp: 'L\'antonyme de "facile" est "difficile".' },
+        { q: 'Conjugue le verbe "sortir" au passé composé avec "elle" :', opts: ['elle est sortie', 'elle a sorti', 'elle est sorti', 'elle a sortie'], rep: 0, exp: 'Avec être : "elle est sortie" (accord féminin).' },
+        { q: 'Dans "Paul donne une fleur à sa mère.", quel est le COD ?', opts: ['une fleur', 'Paul', 'donne', 'à sa mère'], rep: 0, exp: 'Le COD est "une fleur" (quoi ?).' },
+        { q: 'Choisis la phrase correcte :', opts: ['Les fleurs sont belles', 'Les fleur sont belles', 'Les fleurs sont beau', 'Les fleurs sont belle'], rep: 0, exp: 'Accord pluriel : "belles" (féminin pluriel).' },
+        { q: 'Quel est le synonyme de "triste" ?', opts: ['Peiné', 'Heureux', 'Content', 'Joyeux'], rep: 0, exp: '"triste" signifie "peiné".' },
+        { q: 'Conjugue le verbe "prendre" au futur avec "nous" :', opts: ['nous prendrons', 'nous prenons', 'nous prendrions', 'nous prenderons'], rep: 0, exp: 'Futur : nous prendrons.' },
+        { q: 'Dans "Je pense à mes vacances.", quel est le COI ?', opts: ['à mes vacances', 'Je', 'pense', 'vacances'], rep: 0, exp: 'Le COI est "à mes vacances" (à quoi ?).' },
+        { q: 'Choisis la phrase correcte :', opts: ['Il a pris son livre', 'Il à pris son livre', 'Il a pris sont livre', 'Il a pris son livre'], rep: 0, exp: '"a" (avoir) et "son" (possessif) sont corrects.' },
+        { q: 'Quel est l\'antonyme de "léger" ?', opts: ['Lourd', 'Fin', 'Mince', 'Petit'], rep: 0, exp: 'L\'antonyme de "léger" est "lourd".' },
+        { q: 'Conjugue le verbe "venir" à l\'imparfait avec "tu" :', opts: ['tu venais', 'tu viendras', 'tu viens', 'tu viendrais'], rep: 0, exp: 'Imparfait : tu venais.' },
+        { q: 'Dans "Marie lit un roman passionnant.", identifie l\'adjectif.', opts: ['passionnant', 'Marie', 'lit', 'roman'], rep: 0, exp: '"passionnant" est un adjectif qualificatif.' },
+        { q: 'Choisis la phrase correcte :', opts: ['Nous étions contents', 'Nous étions content', 'Nous étions contents', 'Nous étions contant'], rep: 0, exp: 'Accord pluriel : "contents" (masculin pluriel).' }
+    ];
+
+    // ---------- FRANÇAIS : DIFFICILE (20 questions) ----------
+    const francaisDifficile = [
+        { q: 'Conjugue le verbe "être" au passé composé avec "ils" :', opts: ['ils ont été', 'ils sont été', 'ils étaient', 'ils furent'], rep: 0, exp: 'Passé composé : ils ont été.' },
+        { q: 'Conjugue le verbe "aller" à l\'imparfait avec "je" :', opts: ['j\'allais', 'je vais', 'j\'irai', 'j\'allai'], rep: 0, exp: 'Imparfait : j\'allais.' },
+        { q: 'Dans "Le livre que j\'ai lu est intéressant.", identifie la proposition subordonnée.', opts: ['que j\'ai lu', 'Le livre', 'est intéressant', 'j\'ai lu'], rep: 0, exp: '"que j\'ai lu" est la subordonnée relative.' },
+        { q: 'Choisis la phrase correcte :', opts: ['Les filles sont parties', 'Les filles sont partis', 'Les filles sont parti', 'Les filles sont partis'], rep: 0, exp: 'Avec être, accord avec le sujet : "parties" (féminin pluriel).' },
+        { q: 'Quel est le synonyme de "vivacité" ?', opts: ['Rapidité', 'Lenteur', 'Calme', 'Douceur'], rep: 0, exp: '"vivacité" signifie "rapidité".' },
+        { q: 'Conjugue le verbe "vouloir" au conditionnel présent avec "je" :', opts: ['je voudrais', 'je veux', 'je voudrai', 'je voulais'], rep: 0, exp: 'Conditionnel : je voudrais.' },
+        { q: 'Dans "Malgré la pluie, nous sommes sortis.", identifie le complément circonstanciel.', opts: ['Malgré la pluie', 'nous sommes sortis', 'sortis', 'la pluie'], rep: 0, exp: '"Malgré la pluie" est un complément circonstanciel de concession.' },
+        { q: 'Choisis la phrase correcte :', opts: ['Les enfants se sont amusés', 'Les enfants se sont amusé', 'Les enfants se sont amusées', 'Les enfants se sont amusés'], rep: 0, exp: 'Avec "se", accord avec le sujet : "amusés" (masculin pluriel).' },
+        { q: 'Quel est l\'antonyme de "éphémère" ?', opts: ['Éternel', 'Temporel', 'Passager', 'Fugace'], rep: 0, exp: 'L\'antonyme de "éphémère" est "éternel".' },
+        { q: 'Conjugue le verbe "savoir" au futur avec "vous" :', opts: ['vous saurez', 'vous savez', 'vous saviez', 'vous sauriez'], rep: 0, exp: 'Futur : vous saurez.' },
+        { q: 'Dans "Je me demande pourquoi il est parti.", identifie la subordonnée.', opts: ['pourquoi il est parti', 'Je me demande', 'il est parti', 'est parti'], rep: 0, exp: '"pourquoi il est parti" est une subordonnée interrogative indirecte.' },
+        { q: 'Choisis la phrase correcte :', opts: ['Ils ont pris des décisions', 'Ils ont prises des décisions', 'Ils ont pris des décision', 'Ils ont prises des décision'], rep: 0, exp: 'Avec avoir, pas d\'accord car COD après.' },
+        { q: 'Quel est le synonyme de "perspicace" ?', opts: ['Pénétrant', 'Aveugle', 'Naïf', 'Lent'], rep: 0, exp: '"perspicace" signifie "pénétrant" (qui comprend vite).' },
+        { q: 'Conjugue le verbe "courir" au passé composé avec "tu" :', opts: ['tu as couru', 'tu es couru', 'tu courus', 'tu avais couru'], rep: 0, exp: 'Passé composé : tu as couru.' },
+        { q: 'Dans "Bien qu\'il pleuve, nous irons nous promener.", identifie la subordonnée.', opts: ['Bien qu\'il pleuve', 'nous irons', 'nous promener', 'il pleuve'], rep: 0, exp: '"Bien qu\'il pleuve" est une subordonnée de concession.' },
+        { q: 'Choisis la phrase correcte :', opts: ['La robe que j\'ai achetée est bleue', 'La robe que j\'ai acheté est bleue', 'La robe que j\'ai achetée est bleu', 'La robe que j\'ai acheté est bleu'], rep: 0, exp: 'Accord du participe passé avec COD "que" placé avant (robe).' },
+        { q: 'Quel est l\'antonyme de "ardent" ?', opts: ['Froid', 'Passionné', 'Chaleureux', 'Vif'], rep: 0, exp: 'L\'antonyme de "ardent" est "froid".' },
+        { q: 'Conjugue le verbe "devoir" au conditionnel présent avec "ils" :', opts: ['ils devraient', 'ils doivent', 'ils devront', 'ils devaient'], rep: 0, exp: 'Conditionnel : ils devraient.' },
+        { q: 'Dans "Je lui ai donné un cadeau.", identifie le COI.', opts: ['lui', 'Je', 'un cadeau', 'ai donné'], rep: 0, exp: 'Le COI est "lui" (à qui ?).' },
+        { q: 'Choisis la phrase correcte :', opts: ['Ils se sont téléphoné', 'Ils se sont téléphonés', 'Ils se sont téléphonée', 'Ils se sont téléphonées'], rep: 0, exp: 'Avec "se" + verbe transitif indirect, pas d\'accord.' }
+    ];
+
+    // ---------- FRANÇAIS : EXTRÊME (10 questions) ----------
+    const francaisExtreme = [
+        { q: 'Conjugue le verbe "être" au subjonctif présent avec "que je" :', opts: ['que je sois', 'que je suis', 'que je serai', 'que je fus'], rep: 0, exp: 'Subjonctif présent : que je sois.' },
+        { q: 'Conjugue le verbe "aller" au conditionnel passé avec "tu" :', opts: ['tu serais allé', 'tu aurais allé', 'tu es allé', 'tu fus allé'], rep: 0, exp: 'Conditionnel passé : tu serais allé.' },
+        { q: 'Dans "Je doute qu\'il vienne.", identifie la subordonnée et son mode.', opts: ['qu\'il vienne (subjonctif)', 'qu\'il vient (indicatif)', 'qu\'il viendrait (conditionnel)', 'qu\'il vint (passé simple)'], rep: 0, exp: 'Le subjonctif est utilisé après "douter".' },
+        { q: 'Choisis la phrase correcte :', opts: ['Les mains qu\'elle s\'est lavées sont propres', 'Les mains qu\'elle s\'est lavé sont propres', 'Les mains qu\'elle s\'est lavée sont propres', 'Les mains qu\'elle s\'est lavés sont propres'], rep: 0, exp: 'Accord du participe passé avec COD "que" (mains) placé avant.' },
+        { q: 'Quel est le synonyme de "sagace" ?', opts: ['Perspicace', 'Naïf', 'Lent', 'Indifférent'], rep: 0, exp: '"sagace" signifie "perspicace" (qui a du jugement).' },
+        { q: 'Conjugue le verbe "pleuvoir" au subjonctif présent avec "qu\'il" :', opts: ['qu\'il pleuve', 'qu\'il pleut', 'qu\'il pleuvra', 'qu\'il pleuvait'], rep: 0, exp: 'Subjonctif présent : qu\'il pleuve.' },
+        { q: 'Dans "Il est possible qu\'il soit en retard.", identifie le mode du verbe.', opts: ['Subjonctif', 'Indicatif', 'Conditionnel', 'Impératif'], rep: 0, exp: 'Le subjonctif est utilisé après "il est possible que".' },
+        { q: 'Choisis la phrase correcte :', opts: ['Les fruits qu\'ils ont cueillis sont mûrs', 'Les fruits qu\'ils ont cueilli sont mûrs', 'Les fruits qu\'ils ont cueillies sont mûrs', 'Les fruits qu\'ils ont cueillis sont mûrs'], rep: 0, exp: 'Accord avec COD "que" (fruits) placé avant.' },
+        { q: 'Quel est l\'antonyme de "superficiel" ?', opts: ['Profond', 'Léger', 'Futile', 'Insignifiant'], rep: 0, exp: 'L\'antonyme de "superficiel" est "profond".' },
+        { q: 'Conjugue le verbe "résoudre" au passé simple avec "je" :', opts: ['je résolus', 'je résous', 'je résolvais', 'je résoudrai'], rep: 0, exp: 'Passé simple : je résolus.' }
+    ];
+
+    // ---------- MATHÉMATIQUES : FACILE (20 questions) ----------
+    const mathsFacile = [
+        { q: 'Calcule : 245 + 189 = ?', opts: ['434', '424', '444', '414'], rep: 0, exp: '245 + 189 = 434.' },
+        { q: 'Calcule : 523 - 276 = ?', opts: ['247', '257', '267', '237'], rep: 0, exp: '523 - 276 = 247.' },
+        { q: 'Calcule : 36 × 7 = ?', opts: ['252', '242', '262', '232'], rep: 0, exp: '36 × 7 = 252.' },
+        { q: 'Calcule : 144 ÷ 12 = ?', opts: ['12', '11', '13', '14'], rep: 0, exp: '144 ÷ 12 = 12.' },
+        { q: 'Calcule : 3,5 + 2,8 = ?', opts: ['6,3', '5,3', '7,3', '6,8'], rep: 0, exp: '3,5 + 2,8 = 6,3.' },
+        { q: 'Calcule : ½ + ¼ = ?', opts: ['¾', '2/6', '3/4', '1/4'], rep: 0, exp: '½ = 2/4, donc 2/4 + 1/4 = 3/4.' },
+        { q: 'Un rectangle a L=8cm et l=5cm. Quel est son périmètre ?', opts: ['26 cm', '30 cm', '40 cm', '13 cm'], rep: 0, exp: 'P = 2×(8+5) = 26 cm.' },
+        { q: 'Un carré a un côté de 6 cm. Quel est son périmètre ?', opts: ['24 cm', '36 cm', '12 cm', '18 cm'], rep: 0, exp: 'P = 4×6 = 24 cm.' },
+        { q: '2,5 km = ? m', opts: ['2 500 m', '250 m', '25 000 m', '250 000 m'], rep: 0, exp: '2,5 × 1000 = 2 500 m.' },
+        { q: '350 g = ? kg', opts: ['0,35 kg', '3,5 kg', '35 kg', '0,035 kg'], rep: 0, exp: '350 ÷ 1000 = 0,35 kg.' },
+        { q: 'Calcule : 156 + 278 = ?', opts: ['434', '424', '444', '454'], rep: 0, exp: '156 + 278 = 434.' },
+        { q: 'Calcule : 800 - 345 = ?', opts: ['455', '445', '465', '435'], rep: 0, exp: '800 - 345 = 455.' },
+        { q: 'Calcule : 8 × 9 = ?', opts: ['72', '81', '63', '54'], rep: 0, exp: '8 × 9 = 72.' },
+        { q: 'Calcule : 56 ÷ 8 = ?', opts: ['7', '6', '8', '9'], rep: 0, exp: '56 ÷ 8 = 7.' },
+        { q: 'Calcule : 4,2 + 3,6 = ?', opts: ['7,8', '8,8', '7,6', '8,6'], rep: 0, exp: '4,2 + 3,6 = 7,8.' },
+        { q: 'Calcule : ¾ de 20 = ?', opts: ['15', '10', '12', '18'], rep: 0, exp: '(20 ÷ 4) × 3 = 15.' },
+        { q: 'Un triangle a des côtés de 4, 5 et 6 cm. Quel est son périmètre ?', opts: ['15 cm', '14 cm', '16 cm', '13 cm'], rep: 0, exp: 'P = 4+5+6 = 15 cm.' },
+        { q: '1 L = ? cL', opts: ['100 cL', '10 cL', '1000 cL', '1 cL'], rep: 0, exp: '1 L = 100 cL.' },
+        { q: 'Calcule : 25 × 4 = ?', opts: ['100', '80', '90', '110'], rep: 0, exp: '25 × 4 = 100.' },
+        { q: 'Calcule : 72 ÷ 9 = ?', opts: ['8', '6', '7', '9'], rep: 0, exp: '72 ÷ 9 = 8.' }
+    ];
+
+    // ---------- MATHÉMATIQUES : MOYEN (20 questions) ----------
+    const mathsMoyen = [
+        { q: 'Calcule : 12,4 - 5,7 = ?', opts: ['6,7', '7,7', '6,3', '7,3'], rep: 0, exp: '12,4 - 5,7 = 6,7.' },
+        { q: 'Calcule : 4,2 × 3 = ?', opts: ['12,6', '13,2', '12,2', '11,6'], rep: 0, exp: '4,2 × 3 = 12,6.' },
+        { q: 'Calcule : 63 ÷ 7 = ?', opts: ['9', '7', '8', '10'], rep: 0, exp: '63 ÷ 7 = 9.' },
+        { q: 'Calcule : ⅓ + ⅓ = ?', opts: ['⅔', '2/3', '1/6', '1/3'], rep: 0, exp: '⅓ + ⅓ = ⅔.' },
+        { q: 'Un rectangle a L=7cm et l=4cm. Quelle est son aire ?', opts: ['28 cm²', '22 cm²', '24 cm²', '30 cm²'], rep: 0, exp: 'A = 7×4 = 28 cm².' },
+        { q: 'Un carré a un côté de 5 cm. Quelle est son aire ?', opts: ['25 cm²', '20 cm²', '30 cm²', '15 cm²'], rep: 0, exp: 'A = 5×5 = 25 cm².' },
+        { q: 'Un train roule à 120 km/h. Distance en 3h ?', opts: ['360 km', '240 km', '400 km', '300 km'], rep: 0, exp: '120×3 = 360 km.' },
+        { q: '6 stylos coûtent 4,50€. Prix d\'1 stylo ?', opts: ['0,75 €', '0,80 €', '0,70 €', '0,85 €'], rep: 0, exp: '4,50÷6 = 0,75 €.' },
+        { q: 'Calcule : 15,8 + 9,3 = ?', opts: ['25,1', '24,1', '26,1', '25,3'], rep: 0, exp: '15,8 + 9,3 = 25,1.' },
+        { q: 'Calcule : 100 - 37,5 = ?', opts: ['62,5', '63,5', '61,5', '72,5'], rep: 0, exp: '100 - 37,5 = 62,5.' },
+        { q: 'Calcule : 24 × 15 = ?', opts: ['360', '340', '380', '400'], rep: 0, exp: '24×15 = 360.' },
+        { q: 'Calcule : ½ × ⅓ = ?', opts: ['⅙', '1/6', '⅓', '1/3'], rep: 0, exp: '½ × ⅓ = ⅙.' },
+        { q: 'Un rectangle a L=12cm et l=8cm. Périmètre ?', opts: ['40 cm', '96 cm', '20 cm', '30 cm'], rep: 0, exp: 'P = 2×(12+8) = 40 cm.' },
+        { q: 'Un carré a un côté de 9 cm. Aire ?', opts: ['81 cm²', '36 cm²', '72 cm²', '90 cm²'], rep: 0, exp: 'A = 9×9 = 81 cm².' },
+        { q: '2,5 L = ? mL', opts: ['2 500 mL', '250 mL', '25 000 mL', '250 000 mL'], rep: 0, exp: '2,5 × 1000 = 2 500 mL.' },
+        { q: 'Calcule : 0,25 × 4 = ?', opts: ['1', '0,5', '2', '2,5'], rep: 0, exp: '0,25 × 4 = 1.' },
+        { q: 'Compare : 3,5 ___ 3,05', opts: ['>', '<', '=', '≤'], rep: 0, exp: '3,5 > 3,05.' },
+        { q: 'Calcule : ⅔ + ⅓ = ?', opts: ['1', '3/6', '1/3', '2/3'], rep: 0, exp: '⅔ + ⅓ = 1.' },
+        { q: 'Un livre coûte 12,50€. 3 livres coûtent ?', opts: ['37,50€', '36,50€', '38,50€', '35,50€'], rep: 0, exp: '12,50×3 = 37,50€.' },
+        { q: 'Calcule : 25,4 + 13,6 = ?', opts: ['39', '38', '40', '41'], rep: 0, exp: '25,4 + 13,6 = 39,0.' }
+    ];
+
+    // ---------- MATHÉMATIQUES : DIFFICILE (20 questions) ----------
+    const mathsDifficile = [
+        { q: 'Calcule : 3,6 × 2,5 = ?', opts: ['9', '8', '10', '8,5'], rep: 0, exp: '3,6 × 2,5 = 9.' },
+        { q: 'Calcule : 4,8 ÷ 0,4 = ?', opts: ['12', '10', '14', '16'], rep: 0, exp: '4,8 ÷ 0,4 = 12.' },
+        { q: 'Calcule : ⅔ + ¾ = ?', opts: ['17/12', '5/7', '5/12', '1'], rep: 0, exp: '⅔ = 8/12, ¾ = 9/12, total = 17/12.' },
+        { q: 'Calcule : ⅘ × 5 = ?', opts: ['4', '2', '3', '5'], rep: 0, exp: '⅘ × 5 = 4.' },
+        { q: 'Un rectangle a L=15cm et l=12cm. Périmètre et aire ?', opts: ['54 cm, 180 cm²', '44 cm, 180 cm²', '54 cm, 150 cm²', '44 cm, 150 cm²'], rep: 0, exp: 'P = 2×(15+12) = 54 cm, A = 15×12 = 180 cm².' },
+        { q: 'Un cylindre a un rayon de 3 cm et une hauteur de 10 cm. Volume ? (π≈3)', opts: ['270 cm³', '90 cm³', '180 cm³', '360 cm³'], rep: 0, exp: 'V = π×r²×h = 3×9×10 = 270 cm³.' },
+        { q: 'Un piéton marche à 4 km/h. Combien de temps pour 6 km ?', opts: ['1,5h', '1h', '2h', '2,5h'], rep: 0, exp: 'Temps = distance/vitesse = 6/4 = 1,5h.' },
+        { q: 'Un gâteau partagé en 8 parts. ¾ des parts sont mangées. Combien de parts mangées ?', opts: ['6', '5', '7', '8'], rep: 0, exp: '8×¾ = 6 parts.' },
+        { q: 'Calcule : 15,7 × 3,6 = ?', opts: ['56,52', '54,72', '58,32', '55,12'], rep: 0, exp: '15,7 × 3,6 = 56,52.' },
+        { q: 'Calcule : 2,5 ÷ 0,05 = ?', opts: ['50', '100', '25', '75'], rep: 0, exp: '2,5 ÷ 0,05 = 50.' },
+        { q: 'Calcule : ½ × ⅔ × ¾ = ?', opts: ['¼', '1/8', '1/2', '1/3'], rep: 0, exp: '½ × ⅔ × ¾ = (1×2×3)/(2×3×4) = 6/24 = ¼.' },
+        { q: 'Un triangle a une base de 10 cm et une hauteur de 6 cm. Aire ?', opts: ['30 cm²', '60 cm²', '20 cm²', '40 cm²'], rep: 0, exp: 'A = (base×hauteur)/2 = (10×6)/2 = 30 cm².' },
+        { q: 'Un jardin rectangulaire fait 25m sur 12m. Périmètre ?', opts: ['74 m', '64 m', '84 m', '54 m'], rep: 0, exp: 'P = 2×(25+12) = 74 m.' },
+        { q: 'Quelle est l\'aire d\'un cercle de rayon 7 cm ? (π≈3,14)', opts: ['153,86 cm²', '150 cm²', '160 cm²', '140 cm²'], rep: 0, exp: 'A = π×r² = 3,14×49 = 153,86 cm².' },
+        { q: 'Un avion parcourt 2 400 km en 4h. Vitesse moyenne ?', opts: ['600 km/h', '700 km/h', '500 km/h', '800 km/h'], rep: 0, exp: 'V = d/t = 2400/4 = 600 km/h.' },
+        { q: 'Calcule : (3,5 + 2,5) × 4 = ?', opts: ['24', '20', '28', '32'], rep: 0, exp: '(3,5+2,5)×4 = 6×4 = 24.' },
+        { q: 'Un rectangle a une aire de 120 cm² et une longueur de 15 cm. Largeur ?', opts: ['8 cm', '10 cm', '6 cm', '12 cm'], rep: 0, exp: 'l = A/L = 120/15 = 8 cm.' },
+        { q: 'Un camion consomme 12 L/100 km. Combien pour 250 km ?', opts: ['30 L', '25 L', '35 L', '40 L'], rep: 0, exp: '(12×250)/100 = 30 L.' },
+        { q: 'Calcule : 0,6 × 0,7 = ?', opts: ['0,42', '0,4', '0,5', '0,48'], rep: 0, exp: '0,6 × 0,7 = 0,42.' },
+        { q: 'Un ressort s\'allonge de 2 cm pour 1 kg. Pour 3,5 kg ?', opts: ['7 cm', '6 cm', '8 cm', '5 cm'], rep: 0, exp: '2×3,5 = 7 cm.' }
+    ];
+
+    // ---------- MATHÉMATIQUES : EXTRÊME (10 questions) ----------
+    const mathsExtreme = [
+        { q: 'Calcule : 2,75 × 3,6 = ?', opts: ['9,9', '10,2', '9,5', '8,8'], rep: 0, exp: '2,75 × 3,6 = 9,9.' },
+        { q: 'Calcule : 7,2 ÷ 0,08 = ?', opts: ['90', '100', '80', '110'], rep: 0, exp: '7,2 ÷ 0,08 = 90.' },
+        { q: 'Calcule : ⅜ + ⅚ = ?', opts: ['29/24', '8/11', '13/24', '7/12'], rep: 0, exp: '⅜ = 9/24, ⅚ = 20/24, total = 29/24.' },
+        { q: 'Calcule : (⅔) × (¾) × (⅚) = ?', opts: ['5/12', '5/18', '10/18', '1/3'], rep: 0, exp: '(2×3×5)/(3×4×6) = 30/72 = 5/12.' },
+        { q: 'Un rectangle a pour dimensions 12,5cm et 8,4cm. Aire ?', opts: ['105 cm²', '100 cm²', '110 cm²', '95 cm²'], rep: 0, exp: '12,5 × 8,4 = 105 cm².' },
+        { q: 'Un cercle a un rayon de 12 cm. Périmètre ? (π≈3,14)', opts: ['75,36 cm', '72 cm', '78,5 cm', '70,5 cm'], rep: 0, exp: 'P = 2πr = 2×3,14×12 = 75,36 cm.' },
+        { q: 'Une voiture roule à 90 km/h. Distance en 2h15min ?', opts: ['202,5 km', '180 km', '225 km', '190 km'], rep: 0, exp: '2h15 = 2,25h, 90×2,25 = 202,5 km.' },
+        { q: 'Un triangle a une base de 15 cm et une hauteur de 8 cm. Aire ?', opts: ['60 cm²', '120 cm²', '40 cm²', '80 cm²'], rep: 0, exp: '(15×8)/2 = 60 cm².' },
+        { q: 'Un réservoir de 2,5 m³ contient combien de litres ?', opts: ['2 500 L', '250 L', '25 000 L', '250 000 L'], rep: 0, exp: '1 m³ = 1000 L, donc 2,5×1000 = 2 500 L.' },
+        { q: 'Calcule : √(144) + 3² = ?', opts: ['21', '15', '19', '17'], rep: 0, exp: '√144 = 12, 3² = 9, total = 21.' }
+    ];
+
+    // ============================================================
+    // 2. ÉTAT
+    // ============================================================
+    let niveauActuel = 'facile';
+    let questionsActuelles = [];
+    let reponsesUtilisateur = {};
+    let examCorrige = false;
+    let timerInterval = null;
+    let timerSecondes = 2700;
+    let timerActif = false;
+    let examenDemarre = false;
+    let estModeExtreme = false;
+    let correctionsVisibles = false;
+
+    // ============================================================
+    // 3. FONCTIONS PRINCIPALES
+    // ============================================================
+
+    function melanger(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function getQuestionBank(level, subject) {
+        if (level === 'facile') return subject === 'francais' ? francaisFacile : mathsFacile;
+        if (level === 'moyen') return subject === 'francais' ? francaisMoyen : mathsMoyen;
+        if (level === 'difficile') return subject === 'francais' ? francaisDifficile : mathsDifficile;
+        if (level === 'extreme') return subject === 'francais' ? francaisExtreme : mathsExtreme;
+        return [];
+    }
+
+    function genererExamen() {
+        // Arrêter le timer
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        timerActif = false;
+        examenDemarre = false;
+        examCorrige = false;
+        correctionsVisibles = false;
+        document.getElementById('btnStartTimer').disabled = false;
+        document.getElementById('btnStartTimer').textContent = '▶ Démarrer l\'examen';
+        timerSecondes = 2700;
+        updateTimerDisplay();
+
+        const estExtreme = niveauActuel === 'extreme';
+        estModeExtreme = estExtreme;
+        const nbQuestions = estExtreme ? 10 : 20;
+
+        // Mélanger les banques
+        const francaisBank = getQuestionBank(niveauActuel, 'francais');
+        const mathsBank = getQuestionBank(niveauActuel, 'maths');
+        const francaisMelange = melanger([...francaisBank]);
+        const mathsMelange = melanger([...mathsBank]);
+
+        // Prendre nbQuestions de chaque
+        const qFrancais = francaisMelange.slice(0, nbQuestions);
+        const qMaths = mathsMelange.slice(0, nbQuestions);
+
+        // Ajouter les métadonnées
+        qFrancais.forEach((q, i) => { q.type = 'francais'; q.index = i; });
+        qMaths.forEach((q, i) => { q.type = 'maths'; q.index = i + nbQuestions; });
+
+        questionsActuelles = [...qFrancais, ...qMaths];
+        questionsActuelles = melanger(questionsActuelles);
+
+        reponsesUtilisateur = {};
+
+        // Mettre à jour les totaux
+        const total = questionsActuelles.length;
+        document.getElementById('totalFrench').textContent = nbQuestions;
+        document.getElementById('totalMath').textContent = nbQuestions;
+        document.getElementById('totalGeneral').textContent = total;
+
+        // Réinitialiser les scores
+        document.getElementById('scoreFrench').textContent = '0';
+        document.getElementById('scoreMath').textContent = '0';
+        document.getElementById('scoreTotal').textContent = '0';
+
+        afficherQuestions();
+        mettreAJourProgres();
+
+        // Réactiver les boutons de correction
+        document.getElementById('btnCorriger').disabled = true;
+        document.getElementById('btnCorrigerBottom').disabled = true;
+    }
+
+    function afficherQuestions() {
+        const container = document.getElementById('questionsContainer');
+        let html = '';
+        questionsActuelles.forEach((q, idx) => {
+            const lettres = ['A', 'B', 'C', 'D'];
+            const emoji = q.type === 'francais' ? '🇫🇷' : '🔢';
+            html += `
+                <div class="question-block" id="qblock-${idx}" data-type="${q.type}" data-index="${idx}">
+                    <div class="q-title">${emoji} ${q.type === 'francais' ? 'Français' : 'Maths'} – Question ${idx+1}</div>
+                    <div class="q-text">${q.q}</div>
+                    <div class="q-options">
+                        ${q.opts.map((opt, oi) => `
+                            <label>
+                                <input type="radio" name="q${idx}" value="${oi}" onchange="repondre(${idx}, ${oi})" ${examenDemarre ? '' : 'disabled'}>
+                                ${lettres[oi]}. ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div class="explanation" id="expl-${idx}"></div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        mettreAJourProgres();
+
+        // Si des corrections sont déjà visibles, les réafficher
+        if (correctionsVisibles && examCorrige) {
+            afficherCorrections();
+        }
+    }
+
+    function afficherCorrections() {
+        questionsActuelles.forEach((q, idx) => {
+            const block = document.getElementById(`qblock-${idx}`);
+            const expl = document.getElementById(`expl-${idx}`);
+            const userAns = reponsesUtilisateur[idx];
+            const correct = q.rep;
+            const lettres = ['A', 'B', 'C', 'D'];
+
+            expl.classList.add('show');
+            block.classList.remove('correct', 'wrong', 'unanswered');
+
+            if (userAns === undefined) {
+                block.classList.add('unanswered');
+                expl.textContent = '❓ Non répondue. ' + q.exp;
+                expl.className = 'explanation show unanswered-expl';
+                return;
+            }
+
+            if (userAns === correct) {
+                block.classList.add('correct');
+                expl.textContent = '✅ ' + q.exp;
+                expl.className = 'explanation show correct-expl';
+            } else {
+                block.classList.add('wrong');
+                expl.textContent = '❌ Votre réponse : ' + lettres[userAns] + ' | Bonne réponse : ' + lettres[correct] + '. ' + q.exp;
+                expl.className = 'explanation show wrong-expl';
+            }
+        });
+    }
+
+    function repondre(idx, val) {
+        if (examCorrige || !examenDemarre) return;
+        reponsesUtilisateur[idx] = val;
+        mettreAJourProgres();
+    }
+
+    function mettreAJourProgres() {
+        const total = questionsActuelles.length;
+        const repondues = Object.keys(reponsesUtilisateur).length;
+        const pct = total > 0 ? (repondues / total) * 100 : 0;
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = `${repondues} / ${total}`;
+    }
+
+    // ============================================================
+    // 4. DÉMARRER EXAMEN
+    // ============================================================
+    function demarrerExamen() {
+        if (examenDemarre) return;
+        examenDemarre = true;
+        timerActif = true;
+        document.getElementById('btnStartTimer').disabled = true;
+        document.getElementById('btnStartTimer').textContent = '⏳ Examen en cours...';
+
+        // Activer les radios
+        document.querySelectorAll('.question-block input[type="radio"]').forEach(el => {
+            el.disabled = false;
+        });
+
+        document.getElementById('btnCorriger').disabled = false;
+        document.getElementById('btnCorrigerBottom').disabled = false;
+
+        // Démarrer le timer
+        if (timerInterval) { clearInterval(timerInterval); }
+        timerSecondes = 2700;
+        timerInterval = setInterval(() => {
+            if (!timerActif) return;
+            timerSecondes--;
+            updateTimerDisplay();
+            if (timerSecondes <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerActif = false;
+                alert('⏰ Temps écoulé ! Corrigez votre examen.');
+                corrigerExamen();
+            }
+        }, 1000);
+        updateTimerDisplay();
+    }
+
+    // ============================================================
+    // 5. TIMER
+    // ============================================================
+    function updateTimerDisplay() {
+        const mins = Math.floor(timerSecondes / 60);
+        const secs = timerSecondes % 60;
+        document.getElementById('timerDisplay').textContent =
+            '⏱️ ' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        if (timerSecondes <= 0) {
+            document.getElementById('timerDisplay').style.color = '#e76f51';
+        } else {
+            document.getElementById('timerDisplay').style.color = '#1a3a6b';
+        }
+    }
+
+    function toggleTimer() {
+        timerActif = !timerActif;
+    }
+
+    function resetTimer() {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        timerSecondes = 2700;
+        timerActif = false;
+        examenDemarre = false;
+        document.getElementById('btnStartTimer').disabled = false;
+        document.getElementById('btnStartTimer').textContent = '▶ Démarrer l\'examen';
+        updateTimerDisplay();
+    }
+
+    // ============================================================
+    // 6. CORRECTION
+    // ============================================================
+    function corrigerExamen() {
+        if (questionsActuelles.length === 0 || !examenDemarre) {
+            if (!examenDemarre) alert('Démarrez d\'abord l\'examen !');
+            return;
+        }
+        examCorrige = true;
+        timerActif = false;
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+        let scoreFrancais = 0, scoreMaths = 0;
+        let total = questionsActuelles.length;
+        let nbFrancais = 0, nbMaths = 0;
+
+        questionsActuelles.forEach((q, idx) => {
+            if (q.type === 'francais') nbFrancais++;
+            else nbMaths++;
+
+            const userAns = reponsesUtilisateur[idx];
+            const correct = q.rep;
+
+            if (userAns !== undefined && userAns === correct) {
+                if (q.type === 'francais') scoreFrancais++;
+                else scoreMaths++;
+            }
+        });
+
+        // Désactiver les radios après correction
+        document.querySelectorAll('.question-block input[type="radio"]').forEach(el => {
+            el.disabled = true;
+        });
+
+        // Afficher les scores
+        document.getElementById('scoreFrench').textContent = scoreFrancais;
+        document.getElementById('scoreMath').textContent = scoreMaths;
+        const totalScore = scoreFrancais + scoreMaths;
+        document.getElementById('scoreTotal').textContent = totalScore;
+
+        // Afficher la pop-up
+        afficherModal(scoreFrancais, scoreMaths, totalScore, nbFrancais, nbMaths, total);
+    }
+
+    // ============================================================
+    // 7. MODAL
+    // ============================================================
+    function afficherModal(scoreFr, scoreMath, total, nbFr, nbMath, nbTotal) {
+        const overlay = document.getElementById('modalResultat');
+        const emoji = document.getElementById('modalEmoji');
+        const title = document.getElementById('modalTitle');
+        const subtitle = document.getElementById('modalSubtitle');
+        const scoreFrEl = document.getElementById('modalScoreFrench');
+        const scoreMathEl = document.getElementById('modalScoreMath');
+        const scoreTotalEl = document.getElementById('modalScoreTotal');
+        const message = document.getElementById('modalMessage');
+
+        scoreFrEl.textContent = scoreFr;
+        scoreMathEl.textContent = scoreMath;
+        scoreTotalEl.textContent = total;
+
+        const pct = (total / nbTotal) * 100;
+        let emojiText, titleText, subtitleText, messageText;
+
+        if (estModeExtreme) {
+            const scaledScore = Math.round((total / nbTotal) * 40);
+            if (pct >= 90) {
+                emojiText = '🏆👑';
+                titleText = 'EXCEPTIONNEL !';
+                subtitleText = 'Tu es un(e) génie !';
+                messageText = '🌟 ' + scaledScore + '/40 en équivalent normal ! Incroyable !';
+            } else if (pct >= 75) {
+                emojiText = '⭐🤯';
+                titleText = 'INCROYABLE !';
+                subtitleText = 'Niveau très avancé !';
+                messageText = '💪 ' + scaledScore + '/40 en équivalent normal ! Excellent !';
+            } else if (pct >= 65) {
+                emojiText = '👏😲';
+                titleText = 'TRÈS BON !';
+                subtitleText = 'Niveau extrême maîtrisé !';
+                messageText = '✨ ' + scaledScore + '/40 en équivalent normal ! Continue !';
+            } else if (pct >= 50) {
+                emojiText = '💪🧠';
+                titleText = 'BON EFFORT !';
+                subtitleText = 'Ce niveau est très difficile !';
+                messageText = '📚 ' + scaledScore + '/40 en équivalent normal. Réessaie !';
+            } else {
+                emojiText = '🔥💪';
+                titleText = 'DÉFI RELEVÉ !';
+                subtitleText = 'L\'extrême demande beaucoup !';
+                messageText = '😤 ' + scaledScore + '/40 en équivalent normal. Continue à t\'entraîner !';
+            }
+            messageText += ' ⚠️ 14/20 en Extrême = 16/40 en Normal';
+        } else {
+            if (pct >= 90) {
+                emojiText = '🌟🎉🏆';
+                titleText = 'BRAVO !';
+                subtitleText = 'Excellent travail !';
+                messageText = '🎉 Tu es prêt(e) pour la 6ème ! Continue comme ça !';
+            } else if (pct >= 75) {
+                emojiText = '👏⭐😊';
+                titleText = 'TRÈS BIEN !';
+                subtitleText = 'Continue comme ça !';
+                messageText = '💪 Tu progresses très bien ! Encore un peu et tu seras parfait(e) !';
+            } else if (pct >= 60) {
+                emojiText = '💪📚🤔';
+                titleText = 'PAS MAL !';
+                subtitleText = 'Un peu plus d\'effort !';
+                messageText = '🎯 Tu y es presque ! Révise les points que tu as moins bien réussis.';
+            } else if (pct >= 45) {
+                emojiText = '📖🧠💪';
+                titleText = 'CONTINUE !';
+                subtitleText = 'Tu vas y arriver !';
+                messageText = '🔥 Chaque effort compte ! Réessaie et tu verras ta progression.';
+            } else {
+                emojiText = '💪🔥😤';
+                titleText = 'NE LÂCHE PAS !';
+                subtitleText = 'Réessaie !';
+                messageText = '🌟 Courage ! Chaque examen est une opportunité de progresser. Tu peux le faire !';
+            }
+        }
+
+        emoji.textContent = emojiText;
+        title.textContent = titleText;
+        subtitle.textContent = subtitleText;
+        message.textContent = messageText;
+
+        // Confetti pour excellent score
+        const confettiContainer = document.getElementById('modalConfettiContainer');
+        confettiContainer.innerHTML = '';
+        if (pct >= 75) {
+            const emojis = ['🌟', '✨', '🎉', '🎊', '💫', '⭐', '🏆'];
+            for (let i = 0; i < 15; i++) {
+                const span = document.createElement('span');
+                span.className = 'confetti';
+                span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animationDelay = Math.random() * 2 + 's';
+                span.style.animationDuration = (2 + Math.random() * 2) + 's';
+                span.style.fontSize = (20 + Math.random() * 30) + 'px';
+                confettiContainer.appendChild(span);
+            }
+        }
+
+        overlay.classList.add('show');
+    }
+
+    // ============================================================
+    // 8. FERMETURE MODAL
+    // ============================================================
+    function fermerModalCorrections() {
+        document.getElementById('modalResultat').classList.remove('show');
+        correctionsVisibles = true;
+        // Afficher les corrections sur toutes les questions
+        afficherCorrections();
+    }
+
+    function fermerModalNouvelExamen() {
+        document.getElementById('modalResultat').classList.remove('show');
+        genererExamen();
+    }
+
+    // ============================================================
+    // 9. CHANGER NIVEAU
+    // ============================================================
+    function changerNiveau(niveau) {
+        if (niveau === 'extreme') {
+            if (!confirm('⚠️ MODE EXTRÊME\n\nCe niveau est exceptionnellement difficile !\nIl contient seulement 10 questions en Français\net 10 questions en Mathématiques.\n\nSi vous obtenez 14/20 en mode Extrême,\ncela équivaut à 16/40 en mode Normal !\n\nÊtes-vous prêt(e) à relever le défi ?')) {
+                return;
+            }
+        }
+
+        niveauActuel = niveau;
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.className = 'level-btn';
+            const lvl = btn.dataset.level;
+            if (lvl === niveau) {
+                if (lvl === 'facile') btn.classList.add('active-easy');
+                else if (lvl === 'moyen') btn.classList.add('active-medium');
+                else if (lvl === 'difficile') btn.classList.add('active-hard');
+                else if (lvl === 'extreme') btn.classList.add('active-extreme');
+            }
+        });
+
+        resetTimer();
+        genererExamen();
+    }
+
+    // ============================================================
+    // 10. IMPRESSION
+    // ============================================================
+    function imprimerExamen() {
+        window.print();
+    }
+
+    // ============================================================
+    // 11. ONGLETS
+    // ============================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+        });
+    });
+
+    // ============================================================
+    // 12. INITIALISATION
+    // ============================================================
+    genererExamen();
+</script>
+
+</body>
+</html>
